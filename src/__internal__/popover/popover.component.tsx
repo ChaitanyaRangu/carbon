@@ -5,6 +5,7 @@ import React, {
   RefObject,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useState,
 } from "react";
 import { createPortal } from "react-dom";
@@ -19,16 +20,34 @@ import TokensWrapperContext from "../../components/tokens-wrapper/__internal__/c
 import combineRefs from "../utils/helpers/combine-refs";
 
 export interface PopoverProps {
+  /**
+   * Element to be positioned, has to be a single node and has to accept `ref` and `style` props.
+   */
   children: React.ReactElement;
+  /** Placement of children in relation to the reference element. */
   placement?: Placement;
+  /** Disables interaction with background UI. */
   disableBackgroundUI?: boolean;
+  /**
+   * Optional middleware array. See [Floating UI middleware](https://floating-ui.com/docs/middleware).
+   */
   middleware?: Middleware[];
+  /** When true, children are not rendered in a portal. */
   disablePortal?: boolean;
+  /** Reference element; children are positioned relative to this ref. */
   reference: RefObject<HTMLElement>;
+  /** Whether the Popover is open, which determines whether automatic updates run. */
   isOpen?: boolean;
+  /** Applies `display: none` to the content wrapper. */
   hide?: boolean;
+  /**
+   * Whether to update the position on every animation frame. This is optimized for performance but can still be costly.
+   * See [Floating UI autoUpdate](https://floating-ui.com/docs/autoUpdate#animationframe).
+   */
   animationFrame?: boolean;
+  /** Optional positioning strategy. Defaults to `"absolute"`. */
   popoverStrategy?: "absolute" | "fixed";
+  /** Allows the child ref to be supplied instead of dynamically deriving it from children. */
   childRefOverride?: MutableRefObject<HTMLDivElement | null>;
   portalTarget?: HTMLElement | null;
   /** Prefer the browser's top layer to preserve DOM order without ancestor clipping. Falls back to a portal when unsupported. */
@@ -71,10 +90,15 @@ const PopoverRoot = ({
     strategy: useTopLayer ? "fixed" : popoverStrategy,
   });
 
+  const combinedRef = useMemo(
+    () => combineRefs(childRef, innerRef, setFloating),
+    [childRef, setFloating],
+  );
+
   const content = childRefOverride
     ? children
     : React.cloneElement(children, {
-        ref: combineRefs(childRef, innerRef, setFloating),
+        ref: combinedRef,
       });
 
   useLayoutEffect(() => {

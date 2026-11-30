@@ -837,7 +837,10 @@ const PopoverMenuInner = <TRef extends FocusableHandle = HTMLElement>(
         direction.current = null;
 
         /* istanbul ignore else */
-        if (itemToFocus) {
+        if (
+          itemToFocus &&
+          !scrollRef.current?.contains(document.activeElement)
+        ) {
           setAriaActivedescendant(itemToFocus.id);
           setFocus(itemToFocus as HTMLElement, undefined, isButtonMenu);
         }

@@ -26,7 +26,7 @@ import userEvent from "@testing-library/user-event";
 import Button from "../../components/button/__next__";
 import Icon from "../../components/icon";
 import { PopoverControlProps } from "./contexts";
-import * as floatingUi from "@floating-ui/dom";
+import * as floatingUi from "@floating-ui/react-dom";
 import { useHandleDropdownMenuKeyDown } from "./hooks";
 
 interface AdditionalControlProps extends PopoverControlProps {
@@ -240,7 +240,7 @@ describe("PopoverMenu - optional hiding", () => {
   it.each([undefined, false, true])(
     "only includes hide middleware when enabled (hideWhenReferenceHidden=%s)",
     async (hideWhenReferenceHidden) => {
-      const computePositionSpy = jest.spyOn(floatingUi, "computePosition");
+      const useFloatingSpy = jest.spyOn(floatingUi, "useFloating");
       try {
         renderPopoverMenu({ open: true, hideWhenReferenceHidden });
         const hideMiddleware = [expect.objectContaining({ name: "hide" })];
@@ -250,14 +250,12 @@ describe("PopoverMenu - optional hiding", () => {
         const middleware = matchMiddleware(hideMiddleware);
 
         await waitFor(() => {
-          expect(computePositionSpy).toHaveBeenCalledWith(
-            expect.anything(),
-            expect.anything(),
+          expect(useFloatingSpy).toHaveBeenCalledWith(
             expect.objectContaining({ middleware }),
           );
         });
       } finally {
-        computePositionSpy.mockRestore();
+        useFloatingSpy.mockRestore();
       }
     },
   );
@@ -266,7 +264,7 @@ describe("PopoverMenu - optional hiding", () => {
     "inherits the parent's hide option in submenus (hideWhenReferenceHidden=%s)",
     async (hideWhenReferenceHidden) => {
       const user = userEvent.setup();
-      const computePositionSpy = jest.spyOn(floatingUi, "computePosition");
+      const useFloatingSpy = jest.spyOn(floatingUi, "useFloating");
       try {
         render(
           <PopoverMenuWithState<HTMLButtonElement>
@@ -286,15 +284,14 @@ describe("PopoverMenu - optional hiding", () => {
           : expect.not.arrayContaining;
         const middleware = matchMiddleware(hideMiddleware);
 
-        wrappers.forEach((wrapper) => {
-          expect(computePositionSpy).toHaveBeenCalledWith(
-            expect.anything(),
-            wrapper,
-            expect.objectContaining({ middleware }),
-          );
+        expect(useFloatingSpy.mock.calls.length).toBeGreaterThanOrEqual(
+          wrappers.length,
+        );
+        useFloatingSpy.mock.calls.forEach(([options]) => {
+          expect(options).toEqual(expect.objectContaining({ middleware }));
         });
       } finally {
-        computePositionSpy.mockRestore();
+        useFloatingSpy.mockRestore();
       }
     },
   );
@@ -1923,7 +1920,6 @@ describe("PopoverMenu - button menu", () => {
       await user.click(parentItem);
 
       const submenuItem = screen.getByRole("button", { name: "Subitem 1" });
-      submenuItem.focus();
       expect(submenuItem).toHaveFocus();
 
       // Simulate pressing the Tab key to move focus away from the submenu item

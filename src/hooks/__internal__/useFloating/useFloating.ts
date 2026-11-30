@@ -76,7 +76,7 @@ const useFloating = ({
   useLayoutEffect(() => {
     refs.setReference(reference.current);
     refs.setFloating(floating.current);
-  }, [floating, reference, refs]);
+  });
 
   useEffect(() => {
     if (!isOpen || !elements.reference || !elements.floating) return;

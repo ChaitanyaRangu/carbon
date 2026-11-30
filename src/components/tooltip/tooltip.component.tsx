@@ -14,8 +14,8 @@ import {
   arrow,
   limitShift,
   autoUpdate,
+  useFloating as useFloatingUi,
 } from "@floating-ui/react-dom";
-import * as floatingUi from "@floating-ui/react-dom";
 
 import StyledTooltip from "./tooltip.style";
 import StyledPointer from "./tooltip-pointer.style";
@@ -212,7 +212,7 @@ export const Tooltip = React.forwardRef<HTMLDivElement | null, TooltipProps>(
       strategy,
       placement: currentPlacement,
       middlewareData,
-    } = floatingUi.useFloating({
+    } = useFloatingUi({
       open: showTooltip,
       placement: position,
       middleware: defaultMiddleware,
