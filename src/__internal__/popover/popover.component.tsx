@@ -49,6 +49,7 @@ export interface PopoverProps {
   popoverStrategy?: "absolute" | "fixed";
   /** Allows the child ref to be supplied instead of dynamically deriving it from children. */
   childRefOverride?: MutableRefObject<HTMLDivElement | null>;
+  /** Optional custom portal container. Defaults to document.body (or the closest dialog in a modal). */
   portalTarget?: HTMLElement | null;
   /** Prefer the browser's top layer to preserve DOM order without ancestor clipping. Falls back to a portal when unsupported. */
   useTopLayer?: boolean;
