@@ -11,6 +11,8 @@ description: Carbon Tab component props and usage examples.
 ## Source
 - Export: `./components/tabs`
 - Props interface: `TabProps`
+- Deprecated: Yes
+- Deprecation reason: This version of `Tab` is intended to help migration to the `next` version and will be removed in a future release.
 
 ## Props
 | Name | Type | Required | Literals | Deprecated | Deprecation reason | Description | Default |
