@@ -57,6 +57,7 @@ description: Carbon Tabs component props and usage examples.
     orientation: "horizontal",
     size: "medium",
     selectedTabId: playgroundTabIds[0],
+    tabLabel: "",
     tabCount: 3,
     tabSubtext: "",
     tabLeftSlot: false,
@@ -69,6 +70,7 @@ description: Carbon Tabs component props and usage examples.
 
 ```tsx
 ({
+    tabLabel,
     tabCount,
     tabSubtext,
     tabLeftSlot,
@@ -86,7 +88,7 @@ description: Carbon Tabs component props and usage examples.
               key={id}
               id={id}
               controls={`tab-panel-${index + 1}--playground`}
-              label={`Tab ${index + 1}`}
+              label={tabLabel || `Tab ${index + 1}`}
               subtext={tabSubtext || undefined}
               leftSlot={tabLeftSlot ? <Icon type="home" /> : undefined}
               rightSlot={tabRightSlot ? <Pill>Label</Pill> : undefined}

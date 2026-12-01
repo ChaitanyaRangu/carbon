@@ -23,6 +23,7 @@ const playgroundTabIds = Array.from(
 );
 
 type PlaygroundArgs = TabsProps & {
+  tabLabel: string;
   tabCount: number;
   tabSubtext: string;
   tabLeftSlot: boolean;
@@ -62,6 +63,11 @@ const meta: Meta<PlaygroundArgs> = {
         "Number of tabs to render. Increase it to see the responsive overflow behaviour.",
       control: { type: "number", min: 1, max: MAX_PLAYGROUND_TABS },
     },
+    tabLabel: {
+      description: "Label for the tab.",
+      control: "text",
+      table: { category: "Tab" },
+    },
     tabSubtext: {
       description: "Sets the `subtext` prop on each tab.",
       control: "text",
@@ -91,6 +97,7 @@ type Story = StoryObj<PlaygroundArgs>;
 
 export const Playground: Story = {
   render: ({
+    tabLabel,
     tabCount,
     tabSubtext,
     tabLeftSlot,
@@ -108,7 +115,7 @@ export const Playground: Story = {
               key={id}
               id={id}
               controls={`tab-panel-${index + 1}--playground`}
-              label={`Tab ${index + 1}`}
+              label={tabLabel || `Tab ${index + 1}`}
               subtext={tabSubtext || undefined}
               leftSlot={tabLeftSlot ? <Icon type="home" /> : undefined}
               rightSlot={tabRightSlot ? <Pill>Label</Pill> : undefined}
@@ -133,6 +140,7 @@ export const Playground: Story = {
     orientation: "horizontal",
     size: "medium",
     selectedTabId: playgroundTabIds[0],
+    tabLabel: "",
     tabCount: 3,
     tabSubtext: "",
     tabLeftSlot: false,

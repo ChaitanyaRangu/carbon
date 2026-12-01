@@ -183,8 +183,8 @@ export const Tab = ({
         })}
       >
         <StyledTabContent
-          $headerWidth={headerWidth}
           $hasCustomLayout={hasCustomLayout}
+          $orientation={orientation}
         >
           {typeof label === "string" ? (
             <>

@@ -32,20 +32,19 @@ const getActiveLineBgColor = (
 };
 
 export const StyledTabContent = styled.div<{
-  $headerWidth?: string;
   $hasCustomLayout?: boolean;
+  $orientation: "horizontal" | "vertical";
 }>`
-  ${({ $headerWidth, $hasCustomLayout }) => css`
+  ${({ $hasCustomLayout, $orientation }) => css`
     display: flex;
     flex: 1 0 0;
     gap: var(--global-space-comp-s);
     align-items: center;
-    white-space: nowrap;
     text-align: left;
 
-    ${$headerWidth &&
+    ${$orientation === "horizontal" &&
     css`
-      white-space: normal;
+      white-space: nowrap;
     `}
 
     ${$hasCustomLayout &&

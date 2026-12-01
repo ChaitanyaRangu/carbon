@@ -114,6 +114,17 @@ export const AllVariants: Story = {
       <Box width="400px">
         <TabsExample idPrefix="overflow" tabs={overflowTabs} />
       </Box>
+
+      <TabsExample
+        idPrefix="wrapping"
+        orientation="vertical"
+        tabs={[
+          {
+            label: "Really long label that should wrap",
+            subtext: "Really long subtext that should wrap",
+          },
+        ]}
+      />
     </Box>
   ),
 };
